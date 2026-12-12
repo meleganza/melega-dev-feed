@@ -67,9 +67,21 @@ describe("HTTP API", () => {
 
     const preview = await handleRequest(request("/"), {}, ctx);
     const html = await preview.text();
-    expect(html).toContain('data-lang="ar"');
-    expect(html).toContain('data-lang="it"');
     expect(html).toContain("/widget.js");
+    // Exactly one feed container and one language selector.
+    expect(html.match(/id="melega-dev-feed"/g)).toHaveLength(1);
+    expect(html.match(/class="melega-dev-feed"/g) ?? []).toHaveLength(0);
+    expect(html.match(/role="listbox"/g)).toHaveLength(1);
+    expect(html.match(/<li role="option"/g)).toHaveLength(8);
+    for (const code of ["en", "it", "es", "fr", "de", "zh-Hans", "ar", "ur"]) {
+      expect(html).toContain('data-code="' + code + '"');
+    }
+    for (const name of ["English", "Italiano", "Español", "Français", "Deutsch", "简体中文", "العربية", "اردو"]) {
+      expect(html).toContain(name);
+    }
+    expect(html).toContain('aria-haspopup="listbox"');
+    expect(html).toContain("melega.feed.locale");
+    expect(html).not.toContain("innerHTML");
   });
 
   it("returns an empty feed when no token is configured", async () => {

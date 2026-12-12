@@ -104,7 +104,7 @@ Names are case-insensitive. `owner/repo` and `repo` both match.
 | `GET` | `/v1/feed?limit=50` | Newest cards, max 100. Includes `stats`. |
 | `GET` | `/v1/stats` | `commitsToday`, `commits7d`, `commits30d`, `activeRepos30d`, `openPullRequests` |
 | `GET` | `/widget.js` | The embeddable widget |
-| `GET` | `/?mock=1` | Preview page (English, Arabic, Italian) |
+| `GET` | `/?mock=1` | Standalone page: one feed with a language selector for all eight languages (\`?lang=xx\`, \`?mock=1\` for demo data) |
 | `GET` | `/health` | `{ "ok": true }` |
 
 Responses send `Access-Control-Allow-Origin: *`. Live JSON is cached for 60 seconds at the edge (`Cache API`) and the sanitized snapshot is refreshed every 10 minutes.
