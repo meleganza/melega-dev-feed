@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `npx wrangler dev`. Never commit .dev.vars.
+# The value is a fine-grained PAT. It must not appear in the widget, the site,
+# or any VITE_/NEXT_PUBLIC_ variable.
+GITHUB_TOKEN=github_pat_replace_me

@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "melega-dev-feed",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true
+  },
+  // Refresh the sanitized snapshot. The HTTP handler also refreshes when the
+  // cached snapshot is older than 10 minutes.
+  "triggers": {
+    "crons": ["*/10 * * * *"]
+  },
+  // Create the namespace, then replace this placeholder id:
+  //   npx wrangler kv namespace create FEED_CACHE
+  "kv_namespaces": [
+    {
+      "binding": "FEED_CACHE",
+      "id": "00000000000000000000000000000000"
+    }
+  ],
+  "vars": {
+    "GITHUB_LOGIN": "meleganza",
+    "DISPLAY_NAME": "Melega Labs",
+    "DENYLIST": "",
+    "ALLOWLIST": ""
+  },
+  "rules": [
+    {
+      "type": "Text",
+      "globs": ["**/*.widget.js"],
+      "fallthrough": false
+    }
+  ]
+}

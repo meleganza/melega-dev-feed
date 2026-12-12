@@ -1,0 +1,24 @@
+{
+  "name": "melega-dev-feed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sanitized live development feed for Melega Labs websites.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.react.json"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251212.0",
+    "@types/react": "^19.2.7",
+    "react": "^19.2.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.54.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
