@@ -93,3 +93,18 @@ describe("safePublicUrl", () => {
     expect(safePublicUrl("https://gitlab.com/meleganza/repo")).toBeNull();
   });
 });
+
+describe("safeSiteUrl", () => {
+  it("keeps plain https product sites and drops everything else", async () => {
+    const { safeSiteUrl } = await import("../src/redact");
+    expect(safeSiteUrl("https://idi.social")).toBe("https://idi.social/");
+    expect(safeSiteUrl("https://mmusd.app/path?token=abc#x")).toBe("https://mmusd.app/path");
+    expect(safeSiteUrl("http://melega.fun")).toBeNull();
+    expect(safeSiteUrl("https://user:pw@melega.fun")).toBeNull();
+    expect(safeSiteUrl("https://localhost")).toBeNull();
+    expect(safeSiteUrl("https://127.0.0.1/")).toBeNull();
+    expect(safeSiteUrl("https://app.internal")).toBeNull();
+    expect(safeSiteUrl("javascript:alert(1)")).toBeNull();
+    expect(safeSiteUrl(null)).toBeNull();
+  });
+});

@@ -207,7 +207,9 @@ Override the palette on the element:
 
 Variables: `--melega-bg`, `--melega-text`, `--melega-muted`, `--melega-accent`, `--melega-accent-2`, `--melega-line`, `--melega-line-soft`, `--melega-live`, `--melega-radius`, `--melega-font`, `--melega-font-ar`, `--melega-mono`.
 
-The card shows a green pulse, relative times (refreshed every 30 seconds), and a header such as "142 commits in the last 30 days across 18 projects", plus chips for 24 hours, 7 days, and open pull requests. The feed is refetched every 5 minutes. Strings exist for `en`, `it`, and `ar`.
+The card shows a green pulse, relative times (refreshed every 30 seconds), and a header such as "142 commits in the last 30 days across 18 projects", plus chips for 24 hours, 7 days, and open pull requests. The feed is refetched every 5 minutes. Strings exist for the same eight languages as melega.app: `en`, `it`, `es`, `fr`, `de`, `zh-Hans`, `ar` and `ur` (Arabic and Urdu render right to left). `data-lang` accepts locale forms such as `fr-CA` or `zh_CN`, and the widget re-renders when `data-lang` changes, so a language selector on the host page only needs to set the attribute.
+
+Every item also carries `siteUrl`: the repository's GitHub homepage field (a public product website), reduced to plain https with no query string. It is allowed for private repositories too and is shown as a small link under the repository description. Set the homepage on the repo to control it.
 
 ### melega.ai
 

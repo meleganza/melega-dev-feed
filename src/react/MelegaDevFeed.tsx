@@ -15,7 +15,19 @@
  */
 import { useEffect, useState } from "react";
 
-type Lang = "en" | "it" | "ar";
+/** Same language set as melega.app. Arabic and Urdu are right-to-left. */
+export type Lang = "en" | "it" | "es" | "fr" | "de" | "zh-Hans" | "ar" | "ur";
+export const MELEGA_FEED_LANGS: Lang[] = ["en", "it", "es", "fr", "de", "zh-Hans", "ar", "ur"];
+const RTL_LANGS = new Set<Lang>(["ar", "ur"]);
+
+/** Map a browser or app locale ("fr-CA", "zh_CN", "AR") to a supported language. */
+export function resolveLang(value: string | null | undefined): Lang {
+  const raw = String(value || "en").trim().toLowerCase().replace(/_/g, "-");
+  const exact = MELEGA_FEED_LANGS.find((code) => code.toLowerCase() === raw);
+  if (exact) return exact;
+  if (raw.startsWith("zh")) return /hant|-tw|-hk|-mo/.test(raw) ? "en" : "zh-Hans";
+  return MELEGA_FEED_LANGS.find((code) => code.toLowerCase() === raw.split("-")[0]) ?? "en";
+}
 type Kind = "commit" | "pull_request" | "release" | "private_activity";
 
 type FeedItem = {
@@ -30,6 +42,8 @@ type FeedItem = {
   title: string | null;
   author: string | null;
   count: number | null;
+  /** Product website (the repo's GitHub homepage). Public information. */
+  siteUrl?: string | null;
 };
 
 type FeedPayload = {
@@ -75,6 +89,7 @@ type Copy = {
   loading: string;
   demo: string;
   stale: string;
+  visitSite: string;
 };
 
 const COPY: Record<Lang, Copy> = {
@@ -107,6 +122,7 @@ const COPY: Record<Lang, Copy> = {
     loading: "Loading activity…",
     demo: "Demo data",
     stale: "Refreshing…",
+    visitSite: "Visit {site}",
   },
   it: {
     live: "Live",
@@ -137,6 +153,131 @@ const COPY: Record<Lang, Copy> = {
     loading: "Caricamento attività…",
     demo: "Dati demo",
     stale: "Aggiornamento…",
+    visitSite: "Visita {site}",
+  },
+  es: {
+    live: "En vivo",
+    updated: "Actualizado {time}",
+    stats: "{commits} commits en los últimos 30 días en {repos} proyectos",
+    statsOne: "{commits} commits en los últimos 30 días en 1 proyecto",
+    chip24h: "{n} en 24 h",
+    chip7d: "{n} en 7 días",
+    chipPr: "{n} PR abiertos",
+    chipPrOne: "1 PR abierto",
+    justNow: "ahora mismo",
+    minutesAgo: "hace {n} min",
+    hoursAgo: "hace {n} h",
+    daysAgo: "hace {n} d",
+    monthsAgo: "hace {n} meses",
+    oneUpdateToday: "1 actualización hoy",
+    twoUpdatesToday: "",
+    updatesToday: "{n} actualizaciones hoy",
+    oneUpdate: "1 actualización",
+    twoUpdates: "",
+    updates: "{n} actualizaciones",
+    kindCommit: "Commit",
+    kindPr: "Pull request",
+    kindRelease: "Versión",
+    kindPrivate: "Privado",
+    empty: "Sin actividad reciente.",
+    error: "Feed no disponible.",
+    loading: "Cargando actividad…",
+    demo: "Datos de demostración",
+    stale: "Actualizando…",
+    visitSite: "Visitar {site}",
+  },
+  fr: {
+    live: "En direct",
+    updated: "Mis à jour {time}",
+    stats: "{commits} commits au cours des 30 derniers jours sur {repos} projets",
+    statsOne: "{commits} commits au cours des 30 derniers jours sur 1 projet",
+    chip24h: "{n} en 24 h",
+    chip7d: "{n} en 7 jours",
+    chipPr: "{n} PR ouvertes",
+    chipPrOne: "1 PR ouverte",
+    justNow: "à l’instant",
+    minutesAgo: "il y a {n} min",
+    hoursAgo: "il y a {n} h",
+    daysAgo: "il y a {n} j",
+    monthsAgo: "il y a {n} mois",
+    oneUpdateToday: "1 mise à jour aujourd’hui",
+    twoUpdatesToday: "",
+    updatesToday: "{n} mises à jour aujourd’hui",
+    oneUpdate: "1 mise à jour",
+    twoUpdates: "",
+    updates: "{n} mises à jour",
+    kindCommit: "Commit",
+    kindPr: "Pull request",
+    kindRelease: "Version",
+    kindPrivate: "Privé",
+    empty: "Aucune activité récente.",
+    error: "Flux indisponible.",
+    loading: "Chargement de l’activité…",
+    demo: "Données de démo",
+    stale: "Actualisation…",
+    visitSite: "Visiter {site}",
+  },
+  de: {
+    live: "Live",
+    updated: "Aktualisiert {time}",
+    stats: "{commits} Commits in den letzten 30 Tagen in {repos} Projekten",
+    statsOne: "{commits} Commits in den letzten 30 Tagen in 1 Projekt",
+    chip24h: "{n} in 24 Std.",
+    chip7d: "{n} in 7 Tagen",
+    chipPr: "{n} offene PRs",
+    chipPrOne: "1 offener PR",
+    justNow: "gerade eben",
+    minutesAgo: "vor {n} Min.",
+    hoursAgo: "vor {n} Std.",
+    daysAgo: "vor {n} T.",
+    monthsAgo: "vor {n} Mon.",
+    oneUpdateToday: "1 Update heute",
+    twoUpdatesToday: "",
+    updatesToday: "{n} Updates heute",
+    oneUpdate: "1 Update",
+    twoUpdates: "",
+    updates: "{n} Updates",
+    kindCommit: "Commit",
+    kindPr: "Pull Request",
+    kindRelease: "Release",
+    kindPrivate: "Privat",
+    empty: "Keine aktuelle Aktivität.",
+    error: "Feed nicht verfügbar.",
+    loading: "Aktivität wird geladen …",
+    demo: "Demodaten",
+    stale: "Wird aktualisiert …",
+    visitSite: "{site} besuchen",
+  },
+  "zh-Hans": {
+    live: "实时",
+    updated: "更新于{time}",
+    stats: "最近 30 天在 {repos} 个项目中共 {commits} 次提交",
+    statsOne: "最近 30 天在 1 个项目中共 {commits} 次提交",
+    chip24h: "24 小时内 {n} 次",
+    chip7d: "7 天内 {n} 次",
+    chipPr: "{n} 个待处理 PR",
+    chipPrOne: "1 个待处理 PR",
+    justNow: "刚刚",
+    minutesAgo: "{n} 分钟前",
+    hoursAgo: "{n} 小时前",
+    daysAgo: "{n} 天前",
+    monthsAgo: "{n} 个月前",
+    oneUpdateToday: "今天 1 次更新",
+    twoUpdatesToday: "",
+    updatesToday: "今天 {n} 次更新",
+    oneUpdate: "1 次更新",
+    twoUpdates: "",
+    updates: "{n} 次更新",
+    kindCommit: "提交",
+    kindPr: "拉取请求",
+    kindRelease: "发布",
+    kindPrivate: "私有",
+    empty: "暂无最近动态。",
+    error: "动态暂不可用。",
+    loading: "正在加载动态…",
+    demo: "演示数据",
+    stale: "正在刷新…",
+    visitSite: "访问 {site}",
   },
   ar: {
     live: "مباشر",
@@ -167,6 +308,38 @@ const COPY: Record<Lang, Copy> = {
     loading: "جارٍ تحميل النشاط…",
     demo: "بيانات تجريبية",
     stale: "جارٍ التحديث…",
+    visitSite: "زيارة {site}",
+  },
+  ur: {
+    live: "براہِ راست",
+    updated: "آخری اپ ڈیٹ {time}",
+    stats: "پچھلے 30 دنوں میں {repos} منصوبوں میں {commits} کمٹس",
+    statsOne: "پچھلے 30 دنوں میں 1 منصوبے میں {commits} کمٹس",
+    chip24h: "24 گھنٹوں میں {n}",
+    chip7d: "7 دنوں میں {n}",
+    chipPr: "{n} کھلے PR",
+    chipPrOne: "1 کھلا PR",
+    justNow: "ابھی",
+    minutesAgo: "{n} منٹ پہلے",
+    hoursAgo: "{n} گھنٹے پہلے",
+    daysAgo: "{n} دن پہلے",
+    monthsAgo: "{n} ماہ پہلے",
+    oneUpdateToday: "آج 1 اپ ڈیٹ",
+    twoUpdatesToday: "",
+    updatesToday: "آج {n} اپ ڈیٹس",
+    oneUpdate: "1 اپ ڈیٹ",
+    twoUpdates: "",
+    updates: "{n} اپ ڈیٹس",
+    kindCommit: "کمٹ",
+    kindPr: "پل ریکویسٹ",
+    kindRelease: "ریلیز",
+    kindPrivate: "نجی",
+    empty: "حالیہ سرگرمی موجود نہیں۔",
+    error: "فیڈ دستیاب نہیں۔",
+    loading: "سرگرمی لوڈ ہو رہی ہے…",
+    demo: "ڈیمو ڈیٹا",
+    stale: "تازہ کیا جا رہا ہے…",
+    visitSite: "{site} ملاحظہ کریں",
   },
 };
 
@@ -198,6 +371,9 @@ const CSS = `
 .mfeed[dir="rtl"] .mfeed-repo,.mfeed[dir="rtl"] .mfeed-title,.mfeed[dir="rtl"] .mfeed-desc,.mfeed[dir="rtl"] .mfeed-who{text-align:right}
 .mfeed-title a{color:inherit;text-decoration:none}
 .mfeed-title a:hover,.mfeed-repo:hover{color:var(--accent)}
+.mfeed-site{margin:.3rem 0 0;font-size:12px}
+.mfeed-site a{color:var(--accent);text-decoration:none;unicode-bidi:plaintext}
+.mfeed-site a:hover{text-decoration:underline}
 .mfeed-who,.mfeed-desc{margin:.22rem 0 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
 .mfeed-status{margin:.85rem .2rem 1rem;color:var(--muted);font-size:14px}
 .mfeed a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
@@ -230,6 +406,22 @@ function safeHref(href: string | null): string | null {
     const host = url.hostname.toLowerCase();
     if (host !== "github.com" && host !== "www.github.com") return null;
     return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+function safeSite(href: string | null | undefined): { href: string; label: string } | null {
+  if (!href) return null;
+  try {
+    const url = new URL(href);
+    if (url.protocol !== "https:") return null;
+    if (url.username || url.password) return null;
+    const host = url.hostname.toLowerCase();
+    if (!host.includes(".")) return null;
+    url.search = "";
+    url.hash = "";
+    return { href: url.toString(), label: host.replace(/^www\./, "") };
   } catch {
     return null;
   }
@@ -279,7 +471,7 @@ export function MelegaDevFeed({
   className,
 }: MelegaDevFeedProps) {
   const copy = COPY[lang] ?? COPY.en;
-  const dir = lang === "ar" ? "rtl" : "ltr";
+  const dir = RTL_LANGS.has(lang) ? "rtl" : "ltr";
   const [payload, setPayload] = useState<FeedPayload | null>(null);
   const [error, setError] = useState(false);
   const [now, setNow] = useState(() => Date.now());
@@ -393,6 +585,7 @@ export function MelegaDevFeed({
             lastRepo = item.repo;
             const repoHref = item.private ? null : safeHref(item.repoUrl);
             const itemHref = item.private ? null : safeHref(item.url);
+            const site = showDesc ? safeSite(item.siteUrl) : null;
             const title = item.private
               ? updatesText(copy, item.count || 0, isSameDay(item.timestamp, now))
               : item.title || "";
@@ -426,6 +619,19 @@ export function MelegaDevFeed({
                   {showDesc ? (
                     <p className="mfeed-desc" dir="auto">
                       {item.repoDescription}
+                    </p>
+                  ) : null}
+                  {site ? (
+                    <p className="mfeed-site">
+                      <a
+                        href={site.href}
+                        dir="ltr"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={fill(copy.visitSite, { site: site.label })}
+                      >
+                        {site.label} ↗
+                      </a>
                     </p>
                   ) : null}
                   {!item.private && item.author ? (

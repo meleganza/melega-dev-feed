@@ -34,3 +34,40 @@ describe("client copies", () => {
     expect(react).toContain("apiBase");
   });
 });
+
+describe("language set", () => {
+  // One distinctive string per melega.app language, checked in both clients.
+  const samples = [
+    "{commits} commits en los últimos 30 días",
+    "{commits} commits au cours des 30 derniers jours",
+    "{commits} Commits in den letzten 30 Tagen",
+    "最近 30 天在 {repos} 个项目中共 {commits} 次提交",
+    "پچھلے 30 دنوں میں {repos} منصوبوں میں {commits} کمٹس",
+    "Visitar {site}",
+    "Visiter {site}",
+    "{site} besuchen",
+    "访问 {site}",
+    "{site} ملاحظہ کریں",
+    "Visit {site}",
+  ];
+
+  it("ships every melega.app language in both clients", () => {
+    for (const sample of samples) {
+      expect(widget, sample).toContain(sample);
+      expect(react, sample).toContain(sample);
+    }
+    expect(widget).toContain('"zh-Hans": {');
+    expect(react).toContain('"zh-Hans": {');
+  });
+
+  it("treats Arabic and Urdu as right to left", () => {
+    expect(widget).toContain("var RTL = { ar: true, ur: true }");
+    expect(react).toContain('new Set<Lang>(["ar", "ur"])');
+  });
+
+  it("only links to https product sites and follows data-lang changes", () => {
+    expect(widget).toContain("safeSite(item.siteUrl)");
+    expect(widget).toContain("MutationObserver");
+    expect(react).toContain("safeSite(item.siteUrl)");
+  });
+});
