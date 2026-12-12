@@ -45,10 +45,12 @@ describe("mock feed privacy", () => {
       expect(item.repoUrl).toBeNull();
       expect(item.count).toBe(5);
       expect(Object.keys(item).sort()).toEqual(
-        ["author", "count", "id", "kind", "private", "repo", "repoDescription", "repoUrl", "timestamp", "title", "url"].sort(),
+        ["author", "count", "id", "kind", "private", "repo", "repoDescription", "repoUrl", "siteUrl", "timestamp", "title", "url"].sort(),
       );
     }
     const core = privateItems.find((item) => item.repo === "melega-core");
+    expect(core?.siteUrl).toBe("https://core.melega.example/");
+    expect(privateItems.find((item) => item.repo === "treasury-ops")?.siteUrl).toBeNull();
     expect(core?.repoDescription).toBe("Internal orchestration services.");
     expect(privateItems.find((item) => item.repo === "treasury-ops")?.repoDescription).toBeNull();
     const privateBlob = JSON.stringify(privateItems);

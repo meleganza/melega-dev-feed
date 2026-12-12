@@ -99,6 +99,7 @@ function readRepos(data: unknown, login: string): RepoMeta[] {
       archived: row.archived === true,
       topics,
       htmlUrl: typeof row.html_url === "string" ? row.html_url : `https://github.com/${login}/${row.name}`,
+      homepage: typeof row.homepage === "string" && row.homepage.trim() ? row.homepage.trim() : null,
       pushedAt: typeof row.pushed_at === "string" ? row.pushed_at : null,
     });
   }

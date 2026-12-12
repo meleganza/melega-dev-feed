@@ -1,4 +1,4 @@
-import { cleanText, displayAuthor, safePublicUrl } from "./redact";
+import { cleanText, displayAuthor, safePublicUrl, safeSiteUrl } from "./redact";
 import { DAY_MS, MAX_ITEMS, type FeedConfig, type FeedItem, type FeedSource, type FeedStats, type RawActivity, type RawCommit, type RepoMeta, type Snapshot } from "./types";
 
 const EMPTY_STATS: FeedStats = {
@@ -71,6 +71,7 @@ export function toPublicItem(item: FeedItem, cfg: FeedConfig): FeedItem {
       repo: cleanText(item.repo, 120) || item.repo,
       repoDescription: description || null,
       repoUrl: null,
+      siteUrl: safeSiteUrl(item.siteUrl),
       private: true,
       timestamp: item.timestamp,
       url: null,
@@ -87,6 +88,7 @@ export function toPublicItem(item: FeedItem, cfg: FeedConfig): FeedItem {
     repo: item.repo,
     repoDescription: description || null,
     repoUrl: safePublicUrl(item.repoUrl),
+    siteUrl: safeSiteUrl(item.siteUrl),
     private: false,
     timestamp: item.timestamp,
     url: safePublicUrl(item.url),
@@ -188,6 +190,7 @@ export function sanitizeSnapshot(raw: RawActivity, cfg: FeedConfig, now: Date, s
       repo: repo.name,
       repoDescription: cleanText(repo.description, 240) || null,
       repoUrl: safePublicUrl(repo.htmlUrl),
+      siteUrl: safeSiteUrl(repo.homepage),
       private: false,
       timestamp: new Date(time).toISOString(),
       url: safePublicUrl(commit.htmlUrl),
@@ -214,6 +217,7 @@ export function sanitizeSnapshot(raw: RawActivity, cfg: FeedConfig, now: Date, s
       repo: repo.name,
       repoDescription: cleanText(repo.description, 240) || null,
       repoUrl: safePublicUrl(repo.htmlUrl),
+      siteUrl: safeSiteUrl(repo.homepage),
       private: false,
       timestamp: new Date(time).toISOString(),
       url: safePublicUrl(pull.htmlUrl),
@@ -239,6 +243,7 @@ export function sanitizeSnapshot(raw: RawActivity, cfg: FeedConfig, now: Date, s
       repo: repo.name,
       repoDescription: cleanText(repo.description, 240) || null,
       repoUrl: safePublicUrl(repo.htmlUrl),
+      siteUrl: safeSiteUrl(repo.homepage),
       private: false,
       timestamp: new Date(time).toISOString(),
       url: safePublicUrl(release.htmlUrl),
@@ -254,6 +259,7 @@ export function sanitizeSnapshot(raw: RawActivity, cfg: FeedConfig, now: Date, s
     repo: bucket.repo.name,
     repoDescription: cleanText(bucket.repo.description, 240) || null,
     repoUrl: null,
+    siteUrl: safeSiteUrl(bucket.repo.homepage),
     private: true,
     timestamp: new Date(bucket.latest).toISOString(),
     url: null,

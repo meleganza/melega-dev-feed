@@ -11,6 +11,8 @@ export type RepoMeta = {
   archived: boolean;
   topics: string[];
   htmlUrl: string;
+  /** The repo's GitHub homepage field (product website). Public information. */
+  homepage?: string | null;
   pushedAt: string | null;
 };
 
@@ -63,6 +65,8 @@ export type FeedItem = {
   title: string | null;
   author: string | null;
   count: number | null;
+  /** Product website from the repo homepage. Allowed for private repos too: it is public. */
+  siteUrl?: string | null;
 };
 
 export type FeedStats = {

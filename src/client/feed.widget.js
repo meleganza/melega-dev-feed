@@ -40,6 +40,7 @@
       loading: "Loading activity…",
       demo: "Demo data",
       stale: "Refreshing…",
+      visitSite: "Visit {site}",
     },
     it: {
       live: "Live",
@@ -70,6 +71,131 @@
       loading: "Caricamento attività…",
       demo: "Dati demo",
       stale: "Aggiornamento…",
+      visitSite: "Visita {site}",
+    },
+    es: {
+      live: "En vivo",
+      updated: "Actualizado {time}",
+      stats: "{commits} commits en los últimos 30 días en {repos} proyectos",
+      statsOne: "{commits} commits en los últimos 30 días en 1 proyecto",
+      chip24h: "{n} en 24 h",
+      chip7d: "{n} en 7 días",
+      chipPr: "{n} PR abiertos",
+      chipPrOne: "1 PR abierto",
+      justNow: "ahora mismo",
+      minutesAgo: "hace {n} min",
+      hoursAgo: "hace {n} h",
+      daysAgo: "hace {n} d",
+      monthsAgo: "hace {n} meses",
+      oneUpdateToday: "1 actualización hoy",
+      twoUpdatesToday: "",
+      updatesToday: "{n} actualizaciones hoy",
+      oneUpdate: "1 actualización",
+      twoUpdates: "",
+      updates: "{n} actualizaciones",
+      kindCommit: "Commit",
+      kindPr: "Pull request",
+      kindRelease: "Versión",
+      kindPrivate: "Privado",
+      empty: "Sin actividad reciente.",
+      error: "Feed no disponible.",
+      loading: "Cargando actividad…",
+      demo: "Datos de demostración",
+      stale: "Actualizando…",
+      visitSite: "Visitar {site}",
+    },
+    fr: {
+      live: "En direct",
+      updated: "Mis à jour {time}",
+      stats: "{commits} commits au cours des 30 derniers jours sur {repos} projets",
+      statsOne: "{commits} commits au cours des 30 derniers jours sur 1 projet",
+      chip24h: "{n} en 24 h",
+      chip7d: "{n} en 7 jours",
+      chipPr: "{n} PR ouvertes",
+      chipPrOne: "1 PR ouverte",
+      justNow: "à l’instant",
+      minutesAgo: "il y a {n} min",
+      hoursAgo: "il y a {n} h",
+      daysAgo: "il y a {n} j",
+      monthsAgo: "il y a {n} mois",
+      oneUpdateToday: "1 mise à jour aujourd’hui",
+      twoUpdatesToday: "",
+      updatesToday: "{n} mises à jour aujourd’hui",
+      oneUpdate: "1 mise à jour",
+      twoUpdates: "",
+      updates: "{n} mises à jour",
+      kindCommit: "Commit",
+      kindPr: "Pull request",
+      kindRelease: "Version",
+      kindPrivate: "Privé",
+      empty: "Aucune activité récente.",
+      error: "Flux indisponible.",
+      loading: "Chargement de l’activité…",
+      demo: "Données de démo",
+      stale: "Actualisation…",
+      visitSite: "Visiter {site}",
+    },
+    de: {
+      live: "Live",
+      updated: "Aktualisiert {time}",
+      stats: "{commits} Commits in den letzten 30 Tagen in {repos} Projekten",
+      statsOne: "{commits} Commits in den letzten 30 Tagen in 1 Projekt",
+      chip24h: "{n} in 24 Std.",
+      chip7d: "{n} in 7 Tagen",
+      chipPr: "{n} offene PRs",
+      chipPrOne: "1 offener PR",
+      justNow: "gerade eben",
+      minutesAgo: "vor {n} Min.",
+      hoursAgo: "vor {n} Std.",
+      daysAgo: "vor {n} T.",
+      monthsAgo: "vor {n} Mon.",
+      oneUpdateToday: "1 Update heute",
+      twoUpdatesToday: "",
+      updatesToday: "{n} Updates heute",
+      oneUpdate: "1 Update",
+      twoUpdates: "",
+      updates: "{n} Updates",
+      kindCommit: "Commit",
+      kindPr: "Pull Request",
+      kindRelease: "Release",
+      kindPrivate: "Privat",
+      empty: "Keine aktuelle Aktivität.",
+      error: "Feed nicht verfügbar.",
+      loading: "Aktivität wird geladen …",
+      demo: "Demodaten",
+      stale: "Wird aktualisiert …",
+      visitSite: "{site} besuchen",
+    },
+    "zh-Hans": {
+      live: "实时",
+      updated: "更新于{time}",
+      stats: "最近 30 天在 {repos} 个项目中共 {commits} 次提交",
+      statsOne: "最近 30 天在 1 个项目中共 {commits} 次提交",
+      chip24h: "24 小时内 {n} 次",
+      chip7d: "7 天内 {n} 次",
+      chipPr: "{n} 个待处理 PR",
+      chipPrOne: "1 个待处理 PR",
+      justNow: "刚刚",
+      minutesAgo: "{n} 分钟前",
+      hoursAgo: "{n} 小时前",
+      daysAgo: "{n} 天前",
+      monthsAgo: "{n} 个月前",
+      oneUpdateToday: "今天 1 次更新",
+      twoUpdatesToday: "",
+      updatesToday: "今天 {n} 次更新",
+      oneUpdate: "1 次更新",
+      twoUpdates: "",
+      updates: "{n} 次更新",
+      kindCommit: "提交",
+      kindPr: "拉取请求",
+      kindRelease: "发布",
+      kindPrivate: "私有",
+      empty: "暂无最近动态。",
+      error: "动态暂不可用。",
+      loading: "正在加载动态…",
+      demo: "演示数据",
+      stale: "正在刷新…",
+      visitSite: "访问 {site}",
     },
     ar: {
       live: "مباشر",
@@ -100,8 +226,54 @@
       loading: "جارٍ تحميل النشاط…",
       demo: "بيانات تجريبية",
       stale: "جارٍ التحديث…",
+      visitSite: "زيارة {site}",
+    },
+    ur: {
+      live: "براہِ راست",
+      updated: "آخری اپ ڈیٹ {time}",
+      stats: "پچھلے 30 دنوں میں {repos} منصوبوں میں {commits} کمٹس",
+      statsOne: "پچھلے 30 دنوں میں 1 منصوبے میں {commits} کمٹس",
+      chip24h: "24 گھنٹوں میں {n}",
+      chip7d: "7 دنوں میں {n}",
+      chipPr: "{n} کھلے PR",
+      chipPrOne: "1 کھلا PR",
+      justNow: "ابھی",
+      minutesAgo: "{n} منٹ پہلے",
+      hoursAgo: "{n} گھنٹے پہلے",
+      daysAgo: "{n} دن پہلے",
+      monthsAgo: "{n} ماہ پہلے",
+      oneUpdateToday: "آج 1 اپ ڈیٹ",
+      twoUpdatesToday: "",
+      updatesToday: "آج {n} اپ ڈیٹس",
+      oneUpdate: "1 اپ ڈیٹ",
+      twoUpdates: "",
+      updates: "{n} اپ ڈیٹس",
+      kindCommit: "کمٹ",
+      kindPr: "پل ریکویسٹ",
+      kindRelease: "ریلیز",
+      kindPrivate: "نجی",
+      empty: "حالیہ سرگرمی موجود نہیں۔",
+      error: "فیڈ دستیاب نہیں۔",
+      loading: "سرگرمی لوڈ ہو رہی ہے…",
+      demo: "ڈیمو ڈیٹا",
+      stale: "تازہ کیا جا رہا ہے…",
+      visitSite: "{site} ملاحظہ کریں",
     },
   };
+
+  // Same language set as melega.app. Arabic and Urdu are right-to-left.
+  var RTL = { ar: true, ur: true };
+  var LOWER = {};
+  Object.keys(I18N).forEach(function (code) {
+    LOWER[code.toLowerCase()] = code;
+  });
+
+  function resolveLang(value) {
+    var raw = String(value || "en").trim().toLowerCase().replace(/_/g, "-");
+    if (LOWER[raw]) return LOWER[raw];
+    if (raw.indexOf("zh") === 0) return /hant|-tw|-hk|-mo/.test(raw) ? "en" : "zh-Hans";
+    return LOWER[raw.split("-")[0]] || "en";
+  }
 
   var CSS = [
     ":host{display:block;color-scheme:dark}",
@@ -133,6 +305,9 @@
     ".wrap[dir=rtl] .repo,.wrap[dir=rtl] .title,.wrap[dir=rtl] .desc,.wrap[dir=rtl] .who{text-align:right}",
     ".title a{color:inherit;text-decoration:none}",
     ".title a:hover,.repo:hover{color:var(--accent)}",
+    ".site{margin:.3rem 0 0;font-size:12px}",
+    ".site a{color:var(--accent);text-decoration:none;unicode-bidi:plaintext}",
+    ".site a:hover{text-decoration:underline}",
     ".who,.desc{margin:.22rem 0 0;font-size:12.5px;line-height:1.4;color:var(--muted)}",
     ".desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
     ".status{margin:.85rem .2rem 1rem;color:var(--muted);font-size:14px}",
@@ -169,6 +344,23 @@
       var host = url.hostname.toLowerCase();
       if (host !== "github.com" && host !== "www.github.com") return null;
       return url.toString();
+    } catch (error) {
+      return null;
+    }
+  }
+
+  /** Product website of a repo (its GitHub homepage). Public information only. */
+  function safeSite(href) {
+    if (!href || typeof href !== "string") return null;
+    try {
+      var url = new URL(href);
+      if (url.protocol !== "https:") return null;
+      if (url.username || url.password) return null;
+      var host = url.hostname.toLowerCase();
+      if (host.indexOf(".") < 0) return null;
+      url.search = "";
+      url.hash = "";
+      return { href: url.toString(), label: host.replace(/^www\./, "") };
     } catch (error) {
       return null;
     }
@@ -229,8 +421,7 @@
     if (!element || element.getAttribute("data-melega-ready") === "1") return;
     element.setAttribute("data-melega-ready", "1");
 
-    var langAttr = (element.getAttribute("data-lang") || "en").toLowerCase();
-    var lang = I18N[langAttr] ? langAttr : "en";
+    var lang = resolveLang(element.getAttribute("data-lang"));
     var strings = I18N[lang];
     var limit = parseInt(element.getAttribute("data-limit") || "10", 10);
     if (!isFinite(limit)) limit = 10;
@@ -238,7 +429,7 @@
     var mock = element.getAttribute("data-mock") === "1";
     var apiAttr = (element.getAttribute("data-api") || "").trim();
     var base = apiAttr ? apiAttr.replace(/\/$/, "") : scriptOrigin();
-    var dir = lang === "ar" ? "rtl" : "ltr";
+    var dir = RTL[lang] ? "rtl" : "ltr";
     element.lang = lang;
     element.dir = dir;
 
@@ -384,6 +575,18 @@
           desc.dir = "auto";
           body.appendChild(desc);
         }
+        var site = safeSite(item.siteUrl);
+        if (site && item.repo !== previousRepo) {
+          var siteRow = el("p", "site");
+          var siteLink = el("a", null, site.label + " \u2197");
+          siteLink.href = site.href;
+          siteLink.target = "_blank";
+          siteLink.rel = "noopener noreferrer";
+          siteLink.dir = "ltr";
+          siteLink.setAttribute("aria-label", fill(strings.visitSite, { site: site.label }, lang));
+          siteRow.appendChild(siteLink);
+          body.appendChild(siteRow);
+        }
         if (!item.private && item.author) {
           var who = el("p", "who", item.author);
           who.dir = "auto";
@@ -431,6 +634,21 @@
 
     render();
     load();
+
+    // Follow later changes of data-lang (for example a language selector on the host page).
+    if (typeof MutationObserver === "function") {
+      new MutationObserver(function () {
+        var next = resolveLang(element.getAttribute("data-lang"));
+        if (next === lang) return;
+        lang = next;
+        dir = RTL[lang] ? "rtl" : "ltr";
+        element.lang = lang;
+        element.dir = dir;
+        wrap.lang = lang;
+        wrap.dir = dir;
+        render();
+      }).observe(element, { attributes: true, attributeFilter: ["data-lang"] });
+    }
 
     var clock = setInterval(function () {
       if (!element.isConnected) {

@@ -72,3 +72,25 @@ export function safePublicUrl(url: string | null | undefined): string | null {
   }
   return parsed.toString();
 }
+
+/**
+ * Product website of a repository. Only the https origin and path survive:
+ * no credentials, query string, fragment, IP address, or single-label host.
+ */
+export function safeSiteUrl(url: string | null | undefined): string | null {
+  if (!url || typeof url !== "string" || url.length > 300) return null;
+  let parsed: URL;
+  try {
+    parsed = new URL(url.trim());
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== "https:") return null;
+  if (parsed.username || parsed.password || parsed.port) return null;
+  const host = parsed.hostname.toLowerCase();
+  if (!host.includes(".") || /^[0-9.]+$/.test(host) || host.includes(":")) return null;
+  if (/(^|\.)(local|localhost|internal|lan|test)$/.test(host)) return null;
+  parsed.search = "";
+  parsed.hash = "";
+  return parsed.toString();
+}

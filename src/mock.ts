@@ -81,6 +81,7 @@ export function buildMockRaw(now = new Date()): RawActivity {
       archived: false,
       topics: [],
       htmlUrl: url("melega-core"),
+      homepage: "https://core.melega.example/?token=CANARY_SITE_TOKEN#CANARY_FRAGMENT",
       pushedAt: at(now, 3),
     }),
     repo({
@@ -91,6 +92,7 @@ export function buildMockRaw(now = new Date()): RawActivity {
       archived: false,
       topics: [],
       htmlUrl: url("treasury-ops"),
+      homepage: "http://insecure.melega.example/",
       pushedAt: at(now, 30),
     }),
     repo({
