@@ -11,13 +11,15 @@
   "triggers": {
     "crons": ["*/10 * * * *"]
   },
-  // Create the namespace, then replace this placeholder id:
-  //   npx wrangler kv namespace create FEED_CACHE
+  // Namespace created with: npx wrangler kv namespace create FEED_CACHE
   "kv_namespaces": [
     {
       "binding": "FEED_CACHE",
-      "id": "00000000000000000000000000000000"
+      "id": "7f2278a4bdb0468bb203e2250d3ed754"
     }
+  ],
+  "routes": [
+    { "pattern": "feed.melega.ai", "custom_domain": true }
   ],
   "vars": {
     "GITHUB_LOGIN": "meleganza",
