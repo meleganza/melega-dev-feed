@@ -7,6 +7,7 @@ import { PREVIEW_HTML } from "./preview";
 import { emptySnapshot, sanitizeSnapshot, toPublicSnapshot } from "./sanitize";
 import { readSnapshot, withRefreshLock, writeSnapshot } from "./store";
 import { FRESH_MS, MAX_ITEMS, type Env, type Snapshot, type WorkerContext } from "./types";
+import { LLMS_TXT } from "./llms";
 
 const LIVE_CACHE = "public, max-age=60, stale-while-revalidate=120";
 
@@ -157,6 +158,7 @@ export async function handleRequest(
   if (path === "/" || path === "/preview") {
     return text(PREVIEW_HTML, "text/html; charset=utf-8", "public, max-age=60");
   }
+  if (path === "/llms.txt") return text(LLMS_TXT, "text/plain; charset=utf-8", "public, max-age=3600");
   if (path === "/health") return json({ ok: true });
   if (path !== "/v1/feed" && path !== "/v1/stats") return json({ error: "not_found" }, 404);
 
